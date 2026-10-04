@@ -5,19 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Нативная авторизация</title>
 </head>
-<body>
 
+<body>
 <header>Простая авторизация</header>
 
 <main>
     <h1>Вход в аккаунт</h1>
     <form> 
-
+        <label for="login">Электронная почта
+            <input type="email" id="login" name="login" autocomplete="username" required>
+        </label>
+        <label for="password">Пароль
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </label>
+        <input type="button" id = "inspect" name="inspect" value="Просмотреть пароль">
+        <button type="submit">Войти</button>
+        
+        <label for="remember">
+            <input type="checkbox" id="remember" name="remember">
+            Запомнить меня
+        </label>
+        <div><p>Войти через социальные сети</p>
+                <button type = "button">ВКонтакте</button>
+                <button type = "button">Google</button>
+        </div>
     </form>
 </main>
 
 
-<footer></footer>
+<footer>
+    <div><h2>Логотип</h2>
+        <p>logo</p>
+    </div>
+    <div><h2>О нас</h2>
+        <p>Student</p>
+    </div>
+
+    <div><h2>Контакты</h2>
+        <p>Почта: <a href="mailto:arargorbunov@edu.hse.ru">arargorbunov@edu.hse.ru</a></p>
+    </div>
+</footer>
 
 </body>
 </html>
