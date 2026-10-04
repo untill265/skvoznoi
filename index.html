@@ -3,42 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Нативная авторизация</title>
+    <title>Авторизация - вход в аккаунт</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<header>Простая авторизация</header>
+<header>
+    <img class="brand-icon" src="logo/sign-in.svg" alt="">
+    <span class="brand-name">Авторизация</span>
+</header>
+
 
 <main>
     <h1>Вход в аккаунт</h1>
-    <form> 
-        <label for="login">Электронная почта
+    <form>
+        <label for="login" class="form-field">Электронная почта
             <input type="email" id="login" name="login" autocomplete="username" required>
         </label>
-        <label for="password">Пароль
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
-        </label>
-        <input type="button" id = "inspect" name="inspect" value="Просмотреть пароль">
-        <button type="submit">Войти</button>
-        
+    <div class="form-field">
+        <label for="password">Пароль</label>
+
+        <div class ="password-control">
+            <input type="password" id="password" name="password"
+           autocomplete="current-password" required>
+            <button type="button" aria-label="Показать пароль"><img src="passwordshowphoto/eye.svg" alt=""></button>
+        </div>
+    </div>
         <label for="remember">
             <input type="checkbox" id="remember" name="remember">
             Запомнить меня
         </label>
-        <div><p>Войти через социальные сети</p>
-                <button type = "button">ВКонтакте</button>
-                <button type = "button">Google</button>
+
+        <button type="submit" class = "loggin-button">Войти</button>
+        <div>
+             <p>Войти через социальные сети</p>
+         <div class="socialbuttons">
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через VK"><img src="logo/vk.svg" alt=""></button>
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через Google"><img src="logo/google.svg" alt=""></button>
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через Яндекс"><img src="logo/yandex.svg" alt=""></button>
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через Telegram"><img src="logo/telegram.svg" alt=""></button>
+         </div>
         </div>
     </form>
 </main>
 
 
+
 <footer>
-    <div><h2>Логотип</h2>
-        <p>logo</p>
-    </div>
     <div><h2>О нас</h2>
-        <p>Student</p>
+        <p>Учебный проект</p>
     </div>
 
     <div><h2>Контакты</h2>

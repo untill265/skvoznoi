@@ -1,0 +1,198 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222;
+}
+p{
+    text-align: center;
+}
+h1{
+    font-size: 2em;
+    font-weight: bold;
+    text-align: center;
+}
+h2 {
+    font-size: 1.4em;
+    font-weight: bold;
+    text-align: center;
+
+}
+header{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+.brand-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.brand-name {
+    font-size: 20px;
+    font-weight: bold;
+}
+main{
+    animation: form-appear 1s ease-out;
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 472px;
+    margin: 32px auto 48px;
+    padding: 24px;
+    border: 2px solid #1a1010;
+    border-radius: 24px;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+
+}
+footer{
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    border-top: 1px solid #ddd;
+}
+footer > div {
+    min-width: 0;
+}
+footer h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    text-align: left;
+}
+footer p {
+    margin: 0;
+    text-align: left;
+}
+footer a {
+    color: #006b68;
+    overflow-wrap: anywhere;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.form-field{
+    display: flex;
+    flex-direction: column;
+}
+.form-field input,
+.password-control input {
+    padding: 6px;
+    border: 2px solid #bbb5b5;
+    border-radius: 8px;
+    font: inherit;
+    transition: border-color 0.2s;
+}
+
+.password-control {
+    display: flex;
+    gap: 8px;
+}
+
+#password{
+    flex: 1;
+    min-width: 0;
+}
+.form-field input:focus, .password-control input:focus {
+    border-color: #01c0aa;
+}
+.password-control img {
+    width: 1.5em;
+    height: 1.5em;
+}
+.password-control button {
+    padding: 6px;
+    border: none;
+    background-color: #ffffff;
+}
+.loggin-button {
+    padding: 8px 16px;
+    background-color: #06bdba;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.4s;
+}
+.loggin-button:hover {
+    background-color: #059996;
+}
+.socialbuttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+.socialmedia-button{
+    padding: 8px 24px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.socialmedia-button img {
+    width: 1.5em;
+    height: 1.5em;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 16px;
+    }
+    main {
+        margin-top: 16px;
+        margin-bottom: 32px;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.75rem;
+    }
+    footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 16px;
+    }
+    footer h2,
+    footer p {
+        text-align: center;
+    }
+    .socialbuttons {
+        flex-wrap: wrap;
+    }
+    .socialmedia-button {
+        padding: 8px 16px;
+    }
+}
+@keyframes form-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.loggin-button:active {
+    background-color: #003c4b;
+    color: #ffffff;
+}
+input[type = "checkbox"] {
+    width: 12px;
+    height: 12px;
+    accent-color: #06bdba;
+}
+button:focus-visible{
+    outline: 2px solid #06bdba;
+    outline-offset: 3px;
+}
