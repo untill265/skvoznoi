@@ -44,9 +44,8 @@ main{
     margin: 32px auto 48px;
     padding: 24px;
     border: 2px solid #1a1010;
-    border-radius: 24px;
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
+    border-radius: 6px 32px 6px 32px;
+
 
 }
 footer{
@@ -107,11 +106,16 @@ form{
 .password-control img {
     width: 1.5em;
     height: 1.5em;
+    transition: background-color 0.5s;
 }
 .password-control button {
-    padding: 6px;
-    border: none;
+    padding: 10px;
+    border:#ffffff;
+    border-radius: 40px;
     background-color: #ffffff;
+}
+.password-control img:hover{
+    background-color: #f0eaea;
 }
 .loggin-button {
     padding: 8px 16px;
@@ -195,4 +199,18 @@ input[type = "checkbox"] {
 button:focus-visible{
     outline: 2px solid #06bdba;
     outline-offset: 3px;
+}
+.success-message {
+    color: darkgreen;
+    text-align: center;
+    margin-top: 8px;
+}
+.error-message {
+    color: darkred;
+    text-align: center;
+    margin-top: 8px;
+}
+form[hidden]
+{
+    display: none;
 }

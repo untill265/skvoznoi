@@ -15,8 +15,8 @@
 
 
 <main>
-    <h1>Вход в аккаунт</h1>
-    <form>
+    <h1 id = "loggin-title">Вход в аккаунт</h1>
+    <form id = "login-form">
         <label for="login" class="form-field">Электронная почта
             <input type="email" id="login" name="login" autocomplete="username" required>
         </label>
@@ -26,7 +26,7 @@
         <div class ="password-control">
             <input type="password" id="password" name="password"
            autocomplete="current-password" required>
-            <button type="button" aria-label="Показать пароль"><img src="passwordshowphoto/eye.svg" alt=""></button>
+            <button type="button" id ="toggle-password" aria-label="Показать пароль"><img src="passwordshowphoto/eye.svg" alt="" id = "password-icon"></button>
         </div>
     </div>
         <label for="remember">
@@ -34,7 +34,7 @@
             Запомнить меня
         </label>
 
-        <button type="submit" class = "loggin-button">Войти</button>
+        <button type="submit" class = "loggin-button" id = "login-button">Войти</button>
         <div>
              <p>Войти через социальные сети</p>
          <div class="socialbuttons">
@@ -45,6 +45,7 @@
          </div>
         </div>
     </form>
+    <p id = "login-message" role = "status"></p> 
 </main>
 
 
@@ -59,5 +60,6 @@
     </div>
 </footer>
 
+<script src = "script.js"></script>
 </body>
 </html>
