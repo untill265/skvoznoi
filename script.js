@@ -29,6 +29,7 @@ function handleLoginSubmit(event) {
         showedLoggedIn(loginInput.value);
         rememberLogin();
 
+
     }
     else
     {
@@ -86,6 +87,26 @@ function showedLoggedIn(email)
     loginForm.after(loginMessage);
     loginForm.hidden = true;
     logginTitle.hidden = true;
+    logoutButton.hidden = false;
 }
+const logoutButton = document.getElementById("logout-button");
+
+function logout()
+{
+    localStorage.removeItem("Email");
+    sessionStorage.removeItem("Email");
+    loginForm.hidden = false;
+    logginTitle.hidden = false;
+    passwordInput.value = "";
+    passwordInput.type = "password";
+    passwordIcon.src = "passwordshowphoto/eye.svg";
+    rememberCheckbox.checked = false;
+    loginInput.value = "";
+    loginMessage.textContent = "";
+    loginMessage.classList.remove("success-message");
+    logoutButton.hidden = true;
+}
+logoutButton.addEventListener("click", logout);
 restoreLogin();
+
 
