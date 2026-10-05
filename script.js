@@ -26,12 +26,9 @@ function handleLoginSubmit(event) {
     const isLoginCorrect = checkLogin(passwordInput, loginInput);
     if(isLoginCorrect) 
     {
-        loginMessage.classList.remove("error-message");
-        loginMessage.classList.add("success-message");
-        loginMessage.textContent = "Вы успешно вошли в аккаунт";
-        loginForm.hidden = true;
-        logginTitle.hidden = true;
-        loginForm.after(loginMessage);
+        showedLoggedIn(loginInput.value);
+        rememberLogin();
+
     }
     else
     {
@@ -53,5 +50,42 @@ function checkLogin(passwordInput, loginInput) {
 
 const loginMessage = document.getElementById("login-message");
 const logginTitle = document.getElementById("loggin-title");
-const loginButton = document.getElementById("login-button")
+const loginButton = document.getElementById("login-button");
+const rememberCheckbox = document.getElementById("remember");
+function rememberLogin()
+{
+    if(rememberCheckbox.checked)
+    {
+        localStorage.setItem("Email",loginInput.value);
+        sessionStorage.removeItem("Email")
+
+    }
+    else{
+        sessionStorage.setItem("Email" , loginInput.value);
+        localStorage.removeItem("Email");
+    }
+}
+function restoreLogin(){
+    const localEmail = localStorage.getItem("Email");
+    const sessionEmail = sessionStorage.getItem("Email");
+
+    if(localEmail !== null)
+    {
+        showedLoggedIn(localEmail);
+    }
+    else if(sessionEmail !== null)
+    {
+        showedLoggedIn(sessionEmail);
+    }
+}
+function showedLoggedIn(email)
+{
+    loginMessage.classList.remove("error-message");
+    loginMessage.classList.add("success-message");
+    loginMessage.textContent = "Вы вошли как " + email;
+    loginForm.after(loginMessage);
+    loginForm.hidden = true;
+    logginTitle.hidden = true;
+}
+restoreLogin();
 
