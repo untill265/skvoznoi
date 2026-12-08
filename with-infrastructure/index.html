@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация - вход в аккаунт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header>
+    <img class="brand-icon" src="logo/sign-in.svg" alt="">
+    <span class="brand-name">Авторизация</span>
+</header>
+
+
+<main>
+    <h1 id = "loggin-title">Вход в аккаунт</h1>
+    <form id = "login-form" novalidate>
+        <label for="login" class="form-field">Электронная почта
+            <input type="email" id="login" name="login" autocomplete="username" required>
+        </label>
+    <div class="form-field">
+        <label for="password">Пароль</label>
+
+        <div class ="password-control">
+            <input type="password" id="password" name="password"
+           autocomplete="current-password" minlength="8" required>
+            <button type="button" id ="toggle-password" aria-label="Показать пароль"><img src="passwordshowphoto/eye.svg" alt="" id = "password-icon"></button>
+        </div>
+    </div>
+        <label for="remember">
+            <input type="checkbox" id="remember" name="remember">
+            Запомнить меня
+        </label>
+
+        <button type="submit" class = "loggin-button" id = "login-button">Войти</button>
+        <div>
+             <p>Войти через социальные сети</p>
+         <div class="socialbuttons">
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через VK"><img src="logo/vk.svg" alt=""></button>
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через Google"><img src="logo/google.svg" alt=""></button>
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через Яндекс"><img src="logo/yandex.svg" alt=""></button>
+            <button type = "button" class="socialmedia-button" aria-label = "Войти через Telegram"><img src="logo/telegram.svg" alt=""></button>
+         </div>
+        </div>
+    </form>
+    <p id = "login-message" role = "status"></p> 
+    <button type = "button" id = "logout-button" hidden>Выйти</button>
+</main>
+
+
+
+<footer>
+    <div><h2>О нас</h2>
+        <p>Учебный проект</p>
+    </div>
+
+    <div><h2>Контакты</h2>
+        <p>Почта: <a href="mailto:arargorbunov@edu.hse.ru">arargorbunov@edu.hse.ru</a></p>
+    </div>
+</footer>
+
+<script src = "script.js"></script>
+</body>
+</html>
