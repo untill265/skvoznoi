@@ -2,11 +2,17 @@
   "name": "with-infrastructure",
   "version": "1.0.0",
   "description": "",
-  "main": "script.js",
-  "scripts": {},
+  "main": "dist/script.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "compile": "tsc"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "packageManager": "npm@11.19.1"
+  "packageManager": "npm@11.19.1",
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
 }

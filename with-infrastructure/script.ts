@@ -1,6 +1,31 @@
-const passwordInput = document.getElementById("password");
-const togglePasswordButton = document.getElementById("toggle-password");
-const passwordIcon = document.getElementById("password-icon");
+type LoginData = {
+    login: string;
+    password: string;
+};
+
+function getElement(id: string) {
+    const element = document.getElementById(id);
+    if (!element) {
+        throw new Error("Элемент формы не найден: " + id);
+    }
+    return element;
+}
+
+function getInput(id: string) {
+    const input = getElement(id);
+    if (!(input instanceof HTMLInputElement)) {
+        throw new Error("Ожидалось поле ввода: " + id);
+    }
+    return input;
+}
+
+const passwordInput = getInput("password");
+const togglePasswordButton = getElement("toggle-password");
+const icon = getElement("password-icon");
+if (!(icon instanceof HTMLImageElement)) {
+    throw new Error("Иконка пароля должна быть изображением");
+}
+const passwordIcon = icon;
 
 function togglePassword(){
     if(passwordInput.type === "password")
@@ -18,10 +43,10 @@ function togglePassword(){
 }
 togglePasswordButton.addEventListener("click", togglePassword);
 
-const loginForm = document.getElementById("login-form");
-const loginInput = document.getElementById("login");
+const loginForm = getElement("login-form");
+const loginInput = getInput("login");
 
-function handleLoginSubmit(event) {
+function handleLoginSubmit(event: SubmitEvent) {
     event.preventDefault();
 
     if (!validateFields()) {
@@ -39,16 +64,15 @@ function handleLoginSubmit(event) {
 loginForm.addEventListener("submit", handleLoginSubmit);
 loginForm.addEventListener("input", handleFieldInput);
 
-const correctLogin = "Sobaka@yandex.ru";
-const correctPassword = "55555555";
+const correctLogin: LoginData = { login: "Sobaka@yandex.ru", password: "55555555" };
 
-const checkLogin = (passwordInput, loginInput) =>
-    passwordInput.value === correctPassword && loginInput.value === correctLogin;
+const checkLogin = (passwordInput: HTMLInputElement, loginInput: HTMLInputElement) =>
+    passwordInput.value === correctLogin.password && loginInput.value === correctLogin.login;
 
-const loginMessage = document.getElementById("login-message");
-const logginTitle = document.getElementById("loggin-title");
-const loginButton = document.getElementById("login-button");
-const rememberCheckbox = document.getElementById("remember");
+const loginMessage = getElement("login-message");
+const logginTitle = getElement("loggin-title");
+const loginButton = getElement("login-button");
+const rememberCheckbox = getInput("remember");
 
 function validateFields() {
     clearFieldError(loginInput);
@@ -72,7 +96,7 @@ function validateFields() {
     return true;
 }
 
-function showError(message) {
+function showError(message: string) {
     if (loginButton.nextElementSibling !== loginMessage) {
         loginButton.after(loginMessage);
     }
@@ -81,21 +105,21 @@ function showError(message) {
     loginMessage.textContent = message;
 }
 
-function showFieldError(field, message) {
+function showFieldError(field: HTMLInputElement, message: string) {
     showError(message);
     field.setAttribute("aria-invalid", "true");
     field.setAttribute("aria-describedby", "login-message");
     field.focus();
 }
 
-function clearFieldError(field) {
+function clearFieldError(field: HTMLInputElement) {
     field.removeAttribute("aria-invalid");
     field.removeAttribute("aria-describedby");
 }
 
-function handleFieldInput(event) {
+function handleFieldInput(event: Event) {
     const field = event.target;
-    if (field.hasAttribute("aria-invalid")) {
+    if (field instanceof HTMLInputElement && field.hasAttribute("aria-invalid")) {
         clearFieldError(field);
         loginMessage.textContent = "";
     }
@@ -127,7 +151,7 @@ function restoreLogin(){
         showedLoggedIn(sessionEmail);
     }
 }
-function showedLoggedIn(email)
+function showedLoggedIn(email: string)
 {
     loginMessage.classList.remove("error-message");
     loginMessage.classList.add("success-message");
@@ -137,7 +161,7 @@ function showedLoggedIn(email)
     logginTitle.hidden = true;
     logoutButton.hidden = false;
 }
-const logoutButton = document.getElementById("logout-button");
+const logoutButton = getElement("logout-button");
 
 function logout()
 {
@@ -158,5 +182,3 @@ function logout()
 }
 logoutButton.addEventListener("click", logout);
 restoreLogin();
-
-
