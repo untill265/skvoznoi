@@ -103,6 +103,10 @@ form{
 .form-field input:focus, .password-control input:focus {
     border-color: #01c0aa;
 }
+.form-field input[aria-invalid="true"] {
+    border-color: darkred;
+}
+
 .password-control img {
     width: 1.5em;
     height: 1.5em;
@@ -177,6 +181,12 @@ form{
         padding: 8px 16px;
     }
 }
+@media (prefers-reduced-motion: reduce) {
+    main {
+        animation: none;
+    }
+}
+
 @keyframes form-appear {
     0% {
         opacity: 0;

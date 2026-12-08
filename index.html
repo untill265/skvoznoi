@@ -16,7 +16,7 @@
 
 <main>
     <h1 id = "loggin-title">Вход в аккаунт</h1>
-    <form id = "login-form">
+    <form id = "login-form" novalidate>
         <label for="login" class="form-field">Электронная почта
             <input type="email" id="login" name="login" autocomplete="username" required>
         </label>
@@ -25,7 +25,7 @@
 
         <div class ="password-control">
             <input type="password" id="password" name="password"
-           autocomplete="current-password" required>
+           autocomplete="current-password" minlength="8" required>
             <button type="button" id ="toggle-password" aria-label="Показать пароль"><img src="passwordshowphoto/eye.svg" alt="" id = "password-icon"></button>
         </div>
     </div>

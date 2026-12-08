@@ -23,36 +23,84 @@ const loginInput = document.getElementById("login");
 
 function handleLoginSubmit(event) {
     event.preventDefault();
-    const isLoginCorrect = checkLogin(passwordInput, loginInput);
-    if(isLoginCorrect) 
-    {
+
+    if (!validateFields()) {
+        return;
+    }
+
+    if (checkLogin(passwordInput, loginInput)) {
         showedLoggedIn(loginInput.value);
         rememberLogin();
-
-
+        logoutButton.focus();
+    } else {
+        showError("Неверный логин или пароль");
     }
-    else
-    {
-        loginMessage.classList.remove("success-message");
-        loginMessage.classList.add("error-message");
-        loginMessage.textContent = "Неверный логин или пароль";
-        loginButton.after(loginMessage);
-    }   
 }
 loginForm.addEventListener("submit", handleLoginSubmit);
+loginForm.addEventListener("input", handleFieldInput);
 
-const correctLogin = "Sobaka@yandex.ru"
-const correctPassword = "55555555"
+const correctLogin = "Sobaka@yandex.ru";
+const correctPassword = "55555555";
 
-function checkLogin(passwordInput, loginInput) {
-
-    return passwordInput.value === correctPassword && loginInput.value === correctLogin;
-}
+const checkLogin = (passwordInput, loginInput) =>
+    passwordInput.value === correctPassword && loginInput.value === correctLogin;
 
 const loginMessage = document.getElementById("login-message");
 const logginTitle = document.getElementById("loggin-title");
 const loginButton = document.getElementById("login-button");
 const rememberCheckbox = document.getElementById("remember");
+
+function validateFields() {
+    clearFieldError(loginInput);
+    clearFieldError(passwordInput);
+
+    if (loginInput.validity.valueMissing) {
+        showFieldError(loginInput, "Введите электронную почту");
+        return false;
+    }
+
+    if (loginInput.validity.typeMismatch) {
+        showFieldError(loginInput, "Введите корректный адрес электронной почты");
+        return false;
+    }
+
+    if (passwordInput.value.length < passwordInput.minLength) {
+        showFieldError(passwordInput, "Введите пароль длиной не менее " + passwordInput.minLength + " символов");
+        return false;
+    }
+
+    return true;
+}
+
+function showError(message) {
+    if (loginButton.nextElementSibling !== loginMessage) {
+        loginButton.after(loginMessage);
+    }
+    loginMessage.classList.remove("success-message");
+    loginMessage.classList.add("error-message");
+    loginMessage.textContent = message;
+}
+
+function showFieldError(field, message) {
+    showError(message);
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", "login-message");
+    field.focus();
+}
+
+function clearFieldError(field) {
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-describedby");
+}
+
+function handleFieldInput(event) {
+    const field = event.target;
+    if (field.hasAttribute("aria-invalid")) {
+        clearFieldError(field);
+        loginMessage.textContent = "";
+    }
+}
+
 function rememberLogin()
 {
     if(rememberCheckbox.checked)
@@ -100,11 +148,13 @@ function logout()
     passwordInput.value = "";
     passwordInput.type = "password";
     passwordIcon.src = "passwordshowphoto/eye.svg";
+    togglePasswordButton.setAttribute("aria-label", "Показать пароль");
     rememberCheckbox.checked = false;
     loginInput.value = "";
     loginMessage.textContent = "";
     loginMessage.classList.remove("success-message");
     logoutButton.hidden = true;
+    loginInput.focus();
 }
 logoutButton.addEventListener("click", logout);
 restoreLogin();
