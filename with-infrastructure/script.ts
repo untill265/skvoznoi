@@ -26,18 +26,20 @@ if (!(icon instanceof HTMLImageElement)) {
     throw new Error("Иконка пароля должна быть изображением");
 }
 const passwordIcon = icon;
+const eyeIcon = new URL("./passwordshowphoto/eye.svg", import.meta.url).href;
+const eyeOffIcon = new URL("./passwordshowphoto/eye-off.svg", import.meta.url).href;
 
 function togglePassword(){
     if(passwordInput.type === "password")
     {
         passwordInput.type = "text";
-        passwordIcon.src = "passwordshowphoto/eye-off.svg";
+        passwordIcon.src = eyeOffIcon;
         togglePasswordButton.setAttribute("aria-label", "Скрыть пароль");
     }
     else
     {
         passwordInput.type = "password";
-        passwordIcon.src = "passwordshowphoto/eye.svg";
+        passwordIcon.src = eyeIcon;
         togglePasswordButton.setAttribute("aria-label", "Показать пароль");
     }
 }
@@ -171,7 +173,7 @@ function logout()
     logginTitle.hidden = false;
     passwordInput.value = "";
     passwordInput.type = "password";
-    passwordIcon.src = "passwordshowphoto/eye.svg";
+    passwordIcon.src = eyeIcon;
     togglePasswordButton.setAttribute("aria-label", "Показать пароль");
     rememberCheckbox.checked = false;
     loginInput.value = "";
