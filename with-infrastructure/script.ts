@@ -1,7 +1,4 @@
-type LoginData = {
-    login: string;
-    password: string;
-};
+import { checkLogin } from "./login";
 
 function getElement(id: string) {
     const element = document.getElementById(id);
@@ -27,17 +24,15 @@ if (!(icon instanceof HTMLImageElement)) {
 }
 const passwordIcon = icon;
 const eyeIcon = new URL("./passwordshowphoto/eye.svg", import.meta.url).href;
-const eyeOffIcon = new URL("./passwordshowphoto/eye-off.svg", import.meta.url).href;
+const eyeOffIcon = new URL("./passwordshowphoto/eye-off.svg", import.meta.url)
+    .href;
 
-function togglePassword(){
-    if(passwordInput.type === "password")
-    {
+function togglePassword() {
+    if (passwordInput.type === "password") {
         passwordInput.type = "text";
         passwordIcon.src = eyeOffIcon;
         togglePasswordButton.setAttribute("aria-label", "Скрыть пароль");
-    }
-    else
-    {
+    } else {
         passwordInput.type = "password";
         passwordIcon.src = eyeIcon;
         togglePasswordButton.setAttribute("aria-label", "Показать пароль");
@@ -55,7 +50,9 @@ function handleLoginSubmit(event: SubmitEvent) {
         return;
     }
 
-    if (checkLogin(passwordInput, loginInput)) {
+    if (
+        checkLogin({ login: loginInput.value, password: passwordInput.value })
+    ) {
         showedLoggedIn(loginInput.value);
         rememberLogin();
         logoutButton.focus();
@@ -65,11 +62,6 @@ function handleLoginSubmit(event: SubmitEvent) {
 }
 loginForm.addEventListener("submit", handleLoginSubmit);
 loginForm.addEventListener("input", handleFieldInput);
-
-const correctLogin: LoginData = { login: "Sobaka@yandex.ru", password: "55555555" };
-
-const checkLogin = (passwordInput: HTMLInputElement, loginInput: HTMLInputElement) =>
-    passwordInput.value === correctLogin.password && loginInput.value === correctLogin.login;
 
 const loginMessage = getElement("login-message");
 const logginTitle = getElement("loggin-title");
@@ -86,12 +78,20 @@ function validateFields() {
     }
 
     if (loginInput.validity.typeMismatch) {
-        showFieldError(loginInput, "Введите корректный адрес электронной почты");
+        showFieldError(
+            loginInput,
+            "Введите корректный адрес электронной почты",
+        );
         return false;
     }
 
     if (passwordInput.value.length < passwordInput.minLength) {
-        showFieldError(passwordInput, "Введите пароль длиной не менее " + passwordInput.minLength + " символов");
+        showFieldError(
+            passwordInput,
+            "Введите пароль длиной не менее " +
+                passwordInput.minLength +
+                " символов",
+        );
         return false;
     }
 
@@ -121,40 +121,35 @@ function clearFieldError(field: HTMLInputElement) {
 
 function handleFieldInput(event: Event) {
     const field = event.target;
-    if (field instanceof HTMLInputElement && field.hasAttribute("aria-invalid")) {
+    if (
+        field instanceof HTMLInputElement &&
+        field.hasAttribute("aria-invalid")
+    ) {
         clearFieldError(field);
         loginMessage.textContent = "";
     }
 }
 
-function rememberLogin()
-{
-    if(rememberCheckbox.checked)
-    {
-        localStorage.setItem("Email",loginInput.value);
-        sessionStorage.removeItem("Email")
-
-    }
-    else{
-        sessionStorage.setItem("Email" , loginInput.value);
+function rememberLogin() {
+    if (rememberCheckbox.checked) {
+        localStorage.setItem("Email", loginInput.value);
+        sessionStorage.removeItem("Email");
+    } else {
+        sessionStorage.setItem("Email", loginInput.value);
         localStorage.removeItem("Email");
     }
 }
-function restoreLogin(){
+function restoreLogin() {
     const localEmail = localStorage.getItem("Email");
     const sessionEmail = sessionStorage.getItem("Email");
 
-    if(localEmail !== null)
-    {
+    if (localEmail !== null) {
         showedLoggedIn(localEmail);
-    }
-    else if(sessionEmail !== null)
-    {
+    } else if (sessionEmail !== null) {
         showedLoggedIn(sessionEmail);
     }
 }
-function showedLoggedIn(email: string)
-{
+function showedLoggedIn(email: string) {
     loginMessage.classList.remove("error-message");
     loginMessage.classList.add("success-message");
     loginMessage.textContent = "Вы вошли как " + email;
@@ -165,8 +160,7 @@ function showedLoggedIn(email: string)
 }
 const logoutButton = getElement("logout-button");
 
-function logout()
-{
+function logout() {
     localStorage.removeItem("Email");
     sessionStorage.removeItem("Email");
     loginForm.hidden = false;
