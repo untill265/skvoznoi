@@ -8,4 +8,4 @@ README каждого:
 - [`with-infrastructure`](with-infrastructure/README.md).
 - [`framework`](framework/README.md).
 
-Для проверки входа используй логин `Sobaka@yandex.ru` и пароль `55555555`.
+Для проверки входа используйте логин `Sobaka@yandex.ru` и пароль `55555555`.
